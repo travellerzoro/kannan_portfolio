@@ -1,0 +1,141 @@
+.education {
+  padding: 120px 60px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.education-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+.education-inner.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.edu-card {
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.education-inner.visible .edu-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.edu-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: rgba(255,255,255,0.4);
+  transition: width 0.4s ease;
+}
+
+.edu-card:hover {
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.02);
+}
+
+.edu-card:hover::before {
+  width: 100%;
+}
+
+.edu-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.edu-short {
+  font-family: var(--font-display);
+  font-size: 52px;
+  color: rgba(255,255,255,0.08);
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 1px;
+}
+
+.edu-degree {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--white);
+  line-height: 1.4;
+}
+
+.edu-college {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+}
+
+.edu-location {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.5px;
+}
+
+.edu-gpa {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.gpa-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+.gpa-val {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1;
+}
+
+.gpa-max {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+}
+
+@media (max-width: 768px) {
+  .education { padding: 80px 24px; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .edu-card { padding: 28px; }
+}
